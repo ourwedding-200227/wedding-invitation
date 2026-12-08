@@ -71,10 +71,58 @@ footer{background:#293b36}footer .names{color:#e6c2ad}
 .gallery-caption{text-align:center;margin:18px 0;font:italic 22px "Cormorant Garamond",serif;color:#526c63}.gallery-controls{display:flex;justify-content:center;align-items:center;gap:24px}.gallery-controls>button{width:42px;height:42px;border-radius:50%;border:1px solid #a8b9ae;background:transparent;color:#526c63;font-size:20px;cursor:pointer}.gallery-dots{display:flex;gap:9px}.gallery-dots button{width:7px;height:7px;border:0;border-radius:50%;background:#c6d2ca;padding:0}.gallery-dots button.active{background:#b87968;transform:scale(1.35)}.gallery-note{text-align:center;font:italic 14px "Cormorant Garamond",serif;color:var(--muted);margin-top:18px}
 @media(max-width:760px){.gallery-main{height:430px}}
 @media(max-width:480px){.gallery-main{height:390px}.pull-scroll{margin-top:12px}}
+
+/* First page: devotional Ganesha wedding cover */
+.intro-screen{overflow-y:auto;align-items:start;background:#edf1e9;padding:18px 14px}
+.cover-card{width:min(100%,560px);min-height:calc(100svh - 36px);margin:auto;position:relative;text-align:center;padding:24px 22px 20px;background:radial-gradient(ellipse at 50% 28%,#fffef9 0,#fbfaf3 55%,#f2f1e7 100%);border:1px solid #bda477;box-shadow:inset 0 0 0 5px #fbfaf3,inset 0 0 0 6px #d9c6a3,0 16px 50px #40534818;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cover-card:before{content:"";position:absolute;inset:13px;border:1px solid #d9c6a3;pointer-events:none}
+.cover-ornament{color:#b58c60;font:18px "Cormorant Garamond",serif;letter-spacing:.45em;margin-bottom:8px;position:relative}
+.cover-kicker{font:600 10px "DM Sans",sans-serif;letter-spacing:.22em;color:#9b7952;text-transform:uppercase;position:relative}
+.ganesha-art{width:min(48vw,210px);height:auto;max-height:220px;margin:8px auto 2px;position:relative;filter:drop-shadow(0 5px 8px #a8875420)}
+.cover-blessing{font:italic 17px "Cormorant Garamond",serif;color:#64786d;margin:2px 0 9px}
+.cover-rule{width:90px;height:1px;background:linear-gradient(90deg,transparent,#b58c60,transparent);margin:5px 0 12px}
+.cover-names{font:500 clamp(38px,8vw,54px)/1.1 "Cormorant Garamond",serif;color:#526c63;margin:10px 0 5px}
+.cover-names span{font:italic 28px "Great Vibes",cursive;color:#b87968;padding:0 4px}
+.cover-invite{font:italic 16px/1.45 "Cormorant Garamond",serif;color:#6b7d73}
+.cover-date{font:600 9px "DM Sans",sans-serif;letter-spacing:.22em;color:#9b7952;margin:11px 0 0}
+.cover-seal-row{width:100%;height:80px;display:flex;align-items:center;justify-content:center;margin-top:8px}
+.cover-seal-row .envelope{width:140px;height:78px;margin:0;transform:scale(.58);transform-origin:center;filter:drop-shadow(0 7px 12px #30473d20)}
+.cover-seal-row .env-back,.cover-seal-row .env-front{inset:8px 0 0}
+.cover-seal-row .env-letter{top:10px;height:62px}.cover-seal-row .env-letter span{font-size:18px}.cover-seal-row .env-letter small{font-size:7px}
+.cover-seal-row .env-flap{top:8px;height:42px}
+.cover-seal-row .seal{top:34px;width:38px;height:38px}
+.cover-seal-row .envelope.open .env-letter{transform:translateY(-42px)}
+.open-prompt{font-size:8px;letter-spacing:.19em;color:#728278;text-transform:uppercase;margin:2px 0}
+.pull-scroll{height:72px;margin:3px auto 0;transform:scale(.78);transform-origin:top center}
+.pull-hint{font-size:7px;letter-spacing:.22em;color:#829087;margin-top:-12px}
+.cover-ornament.bottom{margin:7px 0 0}
+@media(max-height:760px){.cover-card{justify-content:flex-start;padding-top:12px}.ganesha-art{width:145px;max-height:155px}.cover-names{font-size:38px}.cover-seal-row{height:62px;margin-top:3px}.cover-ornament{margin-bottom:2px}}
+@media(max-width:390px){.cover-card{padding-left:14px;padding-right:14px}.ganesha-art{width:155px}.cover-names{font-size:39px}}
 </style>
 </head>
 <body>
-<div class="intro-screen" id="introScreen"><div class="envelope-wrap"><div class="eyebrow">A little something, sealed with love</div><div class="envelope" id="envelope" aria-label="Wedding invitation envelope"><div class="env-back"></div><div class="env-letter"><span>Chandan & Sweta</span><small>With love, for you</small></div><div class="env-flap"></div><div class="env-front"></div><button class="seal" id="sealButton" type="button" aria-label="Break the S and P wax seal">S <i>✦</i> P</button></div><div class="open-prompt">Tap the S · P seal or gently pull the scroll</div><div class="pull-scroll" id="pullScroll" role="button" tabindex="0" aria-label="Pull down to open the invitation"><div class="scroll-rod"></div><div class="scroll-paper"><span>Pull to reveal</span></div><div class="scroll-handle" id="scrollHandle"><span>↓</span></div></div><div class="pull-hint" id="pullHint">PULL DOWN TO UNITE</div></div></div>
+<div class="intro-screen" id="introScreen"><div class="cover-card"><div class="cover-ornament">✧ ❦ ✧</div><div class="cover-kicker">॥ श्री गणेशाय नमः ॥</div><svg class="ganesha-art" viewBox="0 0 320 320" role="img" aria-label="Illustration of Lord Ganesha">
+<defs><linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6b47b"/><stop offset=".5" stop-color="#a9804e"/><stop offset="1" stop-color="#e5cda0"/></linearGradient></defs>
+<circle cx="160" cy="150" r="128" fill="none" stroke="#c6a778" stroke-width="1.2" stroke-dasharray="2 5"/>
+<circle cx="160" cy="150" r="116" fill="none" stroke="#d8c39e" stroke-width="1"/>
+<path d="M160 25l9 19 21-10-3 22 23 2-14 17 17 14-22 8 6 22-22-5-9 21-15-17-16 17-9-21-22 5 6-22-22-8 17-14-14-17 23-2-3-22 21 10z" fill="none" stroke="url(#gGold)" stroke-width="2"/>
+<path d="M125 100 Q105 69 83 91 Q65 117 84 162 Q100 191 125 179 M195 100 Q215 69 237 91 Q255 117 236 162 Q220 191 195 179" fill="#d7c19a" stroke="#a9804e" stroke-width="3"/>
+<path d="M127 103 Q160 75 193 103 L202 151 Q198 192 160 208 Q122 192 118 151z" fill="#f0dfbf" stroke="#a9804e" stroke-width="3"/>
+<path d="M133 105 Q160 57 187 105 L180 125 Q160 111 140 125z" fill="url(#gGold)" stroke="#9b7446" stroke-width="2"/>
+<path d="M160 74l-9 18 9 13 9-13z" fill="#b87968"/>
+<path d="M160 127 C145 126 139 141 145 155 C150 168 164 166 163 183 C162 199 147 204 148 218 C149 233 168 235 178 223 C187 211 176 197 172 186 C167 173 181 166 181 151 C181 137 172 128 160 127z" fill="#e9d4ae" stroke="#a9804e" stroke-width="3"/>
+<path d="M151 143q9-8 18 0 M143 153q-7 4-10 0 M177 153q7 4 10 0" fill="none" stroke="#8b6842" stroke-width="2" stroke-linecap="round"/>
+<circle cx="146" cy="151" r="3" fill="#604a35"/><circle cx="174" cy="151" r="3" fill="#604a35"/>
+<path d="M160 121v-17 M152 111h16" stroke="#b87968" stroke-width="3" stroke-linecap="round"/>
+<path d="M121 194 Q96 205 91 235 Q117 247 146 235 M199 194 Q224 205 229 235 Q203 247 174 235" fill="#d9c39d" stroke="#a9804e" stroke-width="3"/>
+<path d="M113 235 Q160 210 207 235 L224 267 Q160 290 96 267z" fill="#d8c19a" stroke="#a9804e" stroke-width="3"/>
+<path d="M95 267 Q160 286 225 267 M110 278 Q160 297 210 278" fill="none" stroke="#b87968" stroke-width="2"/>
+<path d="M134 206q-25 8-28 25 M186 206q25 8 28 25" fill="none" stroke="#a9804e" stroke-width="3" stroke-linecap="round"/>
+<path d="M132 245l28 12 28-12" fill="none" stroke="#a9804e" stroke-width="2"/>
+<path d="M160 238c-13-17-30-3-18 10 6 7 18 11 18 11s12-4 18-11c12-13-5-27-18-10z" fill="#b87968" opacity=".8"/>
+<path d="M68 202q-18-14-26 5 18 0 26-5 M252 202q18-14 26 5-18 0-26-5 M70 226q-16-8-23 10 17-3 23-10 M250 226q16-8 23 10-17-3-23-10" fill="none" stroke="#8b9d8e" stroke-width="3" stroke-linecap="round"/>
+<path d="M160 34v-13 M153 28h14" stroke="#b87968" stroke-width="2"/>
+</svg><div class="cover-blessing">With the blessings of Lord Ganesha</div><div class="cover-rule"></div><div class="cover-kicker">Together with our families</div><div class="cover-names">Chandan <span>&</span> Sweta</div><div class="cover-invite">joyfully invite you to celebrate<br>the beginning of their forever</div><div class="cover-date">11 · 02 · 2027 &nbsp; | &nbsp; GHAZIABAD</div><div class="cover-seal-row"><div class="envelope" id="envelope" aria-label="Wedding invitation envelope"><div class="env-back"></div><div class="env-letter"><span>Chandan & Sweta</span><small>With love, for you</small></div><div class="env-flap"></div><div class="env-front"></div><button class="seal" id="sealButton" type="button" aria-label="Open invitation with S and P seal">S <i>✦</i> P</button></div></div><div class="open-prompt">Tap the seal or pull the scroll to open</div><div class="pull-scroll" id="pullScroll" role="button" tabindex="0" aria-label="Pull down to open the invitation"><div class="scroll-rod"></div><div class="scroll-paper"><span>Pull to reveal</span></div><div class="scroll-handle" id="scrollHandle"><span>↓</span></div></div><div class="pull-hint" id="pullHint">PULL DOWN TO UNITE</div><div class="cover-ornament bottom">✧ ❦ ✧</div></div></div>
 <nav class="topbar"><a href="#story">Our story</a><a href="#couple">The couple</a><a href="#date">The date</a><a href="#events">Celebrations</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a></nav>
 <header class="hero" id="home"><div class="hero-inner"><div class="hero-orn">✦ ❦ ✦</div><div class="eyebrow">Together with our families</div><h1>Chandan <span>and</span> Sweta</h1><div class="hero-sub">Invite you to celebrate their wedding</div><div class="hero-date">11 · 02 · 2027 &nbsp; | &nbsp; GHAZIABAD</div><div class="hero-orn" style="margin-top:42px">✧</div></div></header>
 <section class="intro-section" id="story"><div class="wrap fade"><div class="kicker">With the blessings of Lord Ganesha</div><div class="ganesh">ॐ श्री गणेशाय नमः</div><p class="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ,<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p><div class="family-line"><strong>Mr. Shiv Pandit & Mrs. Kanju Devi</strong>request the honour of your gracious presence at the wedding celebration of their beloved son</div><div class="names-line">Chandan</div><div class="family-line">with</div><div class="names-line">Sweta</div><div class="family-line">Daughter of<strong>Mr. Ranjit Pandit & Mrs. Pinki Pandit</strong></div></div></section>
