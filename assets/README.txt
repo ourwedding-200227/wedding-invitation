@@ -1,0 +1,1 @@
+Temporary wedding demo assets belong in this folder. Replace demo photographs with the couple's original photographs when ready.
