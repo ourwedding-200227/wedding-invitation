@@ -1,0 +1,73 @@
+name: Import invitation assets from HAR URLs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-har-assets.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the invitation site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download the media referenced by the supplied HAR
+        shell: bash
+        run: |
+          set -u
+          mkdir -p assets
+          fetch_asset() {
+            local url="$1"
+            local path="$2"
+            if curl --fail --location --silent --show-error --retry 3 --retry-all-errors \
+              --user-agent "Mozilla/5.0 (compatible; WeddingAssetImporter/1.0)" \
+              "$url" --output "$path" && [ -s "$path" ]; then
+              echo "Downloaded $path ($(wc -c < "$path") bytes)"
+            else
+              rm -f "$path"
+              echo "::warning::Could not download $path from the HAR-recorded URL"
+            fi
+          }
+          base="https://myinvitations.io/wp-content/uploads"
+          fetch_asset "$base/2026/11/petal-1.webp" "assets/petal-1.webp"
+          fetch_asset "$base/2026/10/Ganesha-Emblem.png" "assets/Ganesha-Emblem.webp"
+          fetch_asset "$base/2026/11/Purple.webp" "assets/Purple.webp"
+          fetch_asset "$base/2026/11/Purple-1.webp" "assets/Purple-1.webp"
+          fetch_asset "$base/2026/11/Pastel-Floral-Peacock-Wedding-Mandap.webp" "assets/Pastel-Floral-Peacock-Wedding-Mandap.webp"
+          fetch_asset "$base/2026/11/footer-garland.png" "assets/footer-garland.png"
+          fetch_asset "$base/2026/11/song-1794330651-W9F8K6Go.mp3" "assets/song-1794330651-W9F8K6Go.mp3"
+          fetch_asset "$base/2026/11/hero-poster-3.jpg" "assets/hero-poster-3.webp"
+          fetch_asset "$base/2026/11/Shubh-Patrika-v5.mp4" "assets/Shubh-Patrika-v5.mp4"
+          fetch_asset "$base/2026/08/groom.png" "assets/groom.webp"
+          fetch_asset "$base/2026/08/bride.png" "assets/bride.webp"
+          for n in 1 2 3 4 5 6; do
+            fetch_asset "$base/2026/08/gallery-$n.png" "assets/gallery-$n.webp"
+          done
+          cat > assets/README.md <<'EOF'
+          # Local invitation assets
+          
+          Temporary image, video, and audio assets downloaded from the exact media URLs recorded in the supplied MyInvitations HAR/page capture. Replace these files with the couple's own photographs, video, music, and artwork later. The filenames are referenced from `index.html`.
+          
+          These copies are stored locally in this repository so the invitation page does not need to hotlink its visual assets from the original site.
+          EOF
+
+      - name: Commit the downloaded assets
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          if git diff --cached --quiet; then
+            echo "No asset files were downloaded; nothing to commit."
+            exit 0
+          fi
+          git commit -m "Add local wedding invitation assets"
+          git push origin main
