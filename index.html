@@ -27,18 +27,44 @@ footer{text-align:center;padding:55px 18px 75px;background:#7f243b;color:#ffeccf
 @media(max-width:370px){.hero-title{font-size:49px}.profile-photo-wrap{height:330px}.event-meta{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* Event-card layout refinements: keep all copy clear of the decorative corners. */
-.event-card{aspect-ratio:auto;min-height:330px;padding:42px 76px;background-size:100% 100%;background-position:center;background-repeat:no-repeat;transform:none!important;filter:drop-shadow(0 12px 13px #250a1240);overflow:visible}
+/* Event-card layout: keep text inside the clear centre of each ornamental plaque. */
+.event-card{
+  width:min(100%,570px);min-height:390px;height:auto;aspect-ratio:auto;
+  padding:76px 96px 64px;background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;
+  text-align:center;transform:none!important;filter:drop-shadow(0 12px 13px #250a1240);overflow:visible
+}
 .event-card:nth-child(even),.event-card:nth-child(odd){transform:none}
 .event-card:hover{transform:translateY(-3px)!important}
-.event-card>*{position:relative;z-index:2;max-width:100%}
-.event-number{display:block;position:relative;z-index:3;margin:0 0 5px;padding:3px 10px;letter-spacing:.18em;line-height:1.5;background:#fffaf0dd;border-radius:20px;color:#8b3a4b}
-.event-name{margin:4px 0 8px;line-height:1.05}
-.event-meta{max-width:100%;overflow-wrap:anywhere;word-break:normal;line-height:1.45}
-.event-actions{margin-top:10px}
+.event-card>*{position:relative;z-index:2;max-width:100%;flex-shrink:0}
+.event-number{
+  display:inline-block;position:relative;z-index:4;margin:0 0 3px;padding:3px 12px;
+  font:9px/1.45 var(--sans);letter-spacing:.16em;background:#fffaf0;color:#8b3a4b;
+  border-radius:20px;white-space:nowrap
+}
+.event-icon{font-size:18px;line-height:1.1;margin:0 0 2px}
+.event-name{font:34px/1.05 "Great Vibes",cursive;color:#8b3a4b;margin:2px 0 7px}
+.event-meta{
+  width:100%;max-width:350px;margin:3px auto;padding:0 3px;
+  font:14px/1.28 var(--serif);color:#754d4d;overflow-wrap:break-word;word-break:normal;
+  text-wrap:pretty
+}
+.event-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:9px;position:relative;z-index:3}
+.event-actions a{padding:8px 13px;text-decoration:none;background:#8b3a4b;color:#fff7e9;border:1px solid #c49c64;font-size:8px;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:640px){
+  .event-card{min-height:370px;padding:70px 48px 60px;background-size:100% 100%}
+  .event-number{font-size:8px;margin-bottom:3px}
+  .event-icon{font-size:17px}
+  .event-name{font-size:31px;margin:2px 0 6px}
+  .event-meta{max-width:310px;font-size:13px;line-height:1.25}
+  .event-actions{margin-top:8px}
+  .event-actions a{font-size:8px;padding:8px 10px}
+}
+@media(max-width:370px){
+  .event-card{min-height:355px;padding:66px 40px 58px}
+  .event-meta{font-size:12px}
+}
 footer .footer-hashtag{font:italic 17px var(--serif);letter-spacing:.08em;text-transform:none;color:#f7dba5;margin-top:14px}
-@media(max-width:640px){.event-card{min-height:315px;padding:35px 42px;background-size:100% 100%}.event-number{font-size:9px}.event-name{font-size:32px}.event-meta{font-size:14px;line-height:1.35}.event-actions a{font-size:8px;padding:8px 11px}}
-@media(max-width:370px){.event-card{min-height:300px;padding:31px 34px}.event-meta{font-size:13px}}
 </style></head><body class="locked">
 <div class="petal-field" id="petalField" aria-hidden="true"></div>
 <audio id="weddingAudio" preload="none" loop src="assets/song-1794330651-W9F8K6Go.mp3"></audio>
