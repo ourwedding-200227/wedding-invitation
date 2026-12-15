@@ -65,6 +65,23 @@ footer{text-align:center;padding:55px 18px 75px;background:#7f243b;color:#ffeccf
   .event-meta{font-size:12px}
 }
 footer .footer-hashtag{font:italic 17px var(--serif);letter-spacing:.08em;text-transform:none;color:#f7dba5;margin-top:14px}
+
+/* Desktop-only hero balance: centre and slightly compact the invitation text.
+   Mobile keeps its existing bottom-anchored composition. */
+@media(min-width:641px){
+  .hero{align-items:center;justify-content:center}
+  .hero-content{width:min(100%,820px);padding:28px 24px;transform:none}
+  .hero-title{font-size:clamp(66px,6.2vw,84px);line-height:.92;margin:10px 0}
+  .hero-title .and{font-size:22px;margin:4px}
+  .hero-date{margin:12px 0;font-size:14px}
+  .hero-sub{font-size:12px}
+  .hero-status{margin-top:10px}
+}
+@media(min-width:641px) and (max-height:720px){
+  .hero-content{padding:16px 24px}
+  .hero-title{font-size:clamp(58px,5.8vw,74px);margin:7px 0}
+  .hero-date{margin:9px 0}
+}
 </style></head><body class="locked">
 <div class="petal-field" id="petalField" aria-hidden="true"></div>
 <audio id="weddingAudio" preload="none" loop src="assets/song-1794330651-W9F8K6Go.mp3"></audio>
