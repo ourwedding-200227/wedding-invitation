@@ -85,6 +85,16 @@ footer .footer-hashtag{font:italic 17px var(--serif);letter-spacing:.08em;text-t
   .hero-content{transform:translateY(30px)}
   .hero.opened .hero-content{transform:translateY(30px)}
 }
+
+/* Keep invitation title hidden on the cover until the guest taps to open. */
+.hero:not(.opened) .hero-kicker,
+.hero:not(.opened) .hero-title,
+.hero:not(.opened) .hero-sub,
+.hero:not(.opened) .hero-date{opacity:0;visibility:hidden;}
+.hero.opened .hero-kicker,
+.hero.opened .hero-title,
+.hero.opened .hero-sub,
+.hero.opened .hero-date{opacity:1;visibility:visible;transition:opacity 1s ease,visibility 1s ease;}
 </style></head><body class="locked">
 <div class="petal-field" id="petalField" aria-hidden="true"></div>
 <audio id="weddingAudio" preload="none" loop src="assets/song-1794330651-W9F8K6Go.mp3"></audio>
